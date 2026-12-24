@@ -1,0 +1,154 @@
+<UserControl x:Class="RhythmGame.Views.SongSelectPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <!-- Чип-селектор: объёмная кнопка в общем стиле игры -->
+        <Style x:Key="ChipStyle" TargetType="ToggleButton">
+            <Setter Property="Background" Value="{StaticResource PanelBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="28,13"/>
+            <Setter Property="Margin" Value="6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border x:Name="border" Background="{TemplateBinding Background}"
+                                CornerRadius="12" Padding="{TemplateBinding Padding}"
+                                BorderBrush="{StaticResource AccentBrush}" BorderThickness="2">
+                            <Border.Effect>
+                                <DropShadowEffect Color="#FF00E5FF" BlurRadius="12"
+                                                  ShadowDepth="2" Opacity="0.4"/>
+                            </Border.Effect>
+                            <Grid>
+                                <Border CornerRadius="10,10,5,5" Height="12"
+                                        VerticalAlignment="Top" IsHitTestVisible="False">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                            <GradientStop Color="#33FFFFFF" Offset="0"/>
+                                            <GradientStop Color="#00FFFFFF" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                </Border>
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#FF1B3A6B" TargetName="border"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter Property="Background" Value="#FF143060" TargetName="border"/>
+                                <Setter Property="BorderBrush" Value="#FF7CEEFF" TargetName="border"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Background="{StaticResource BgBrush}" x:Name="MenuRoot">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="ВЫБОР КОМПОЗИЦИИ" FontFamily="Arial Black" FontSize="26"
+                   FontWeight="Bold" Foreground="{StaticResource AccentBrush}" Margin="24,18"/>
+
+        <ListBox x:Name="SongsList" Grid.Row="1" Margin="24,0,24,8"
+                 Background="{StaticResource PanelBrush}"
+                 Foreground="{StaticResource TextBrush}" FontSize="17"
+                 BorderThickness="0" Padding="8"
+                 SelectionChanged="SongsList_SelectionChanged"
+                 MouseDoubleClick="SongsList_MouseDoubleClick">
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                    <Setter Property="Padding" Value="10,8"/>
+                    <Setter Property="Margin" Value="0,2"/>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="ListBoxItem">
+                                <Border x:Name="border" Padding="{TemplateBinding Padding}"
+                                        CornerRadius="8" Background="Transparent">
+                                    <ContentPresenter/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="#3300E5FF" TargetName="border"/>
+                                    </Trigger>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter Property="Background" Value="#6600E5FF" TargetName="border"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </ListBox.ItemContainerStyle>
+        </ListBox>
+
+        <Border Grid.Row="2" Background="{StaticResource PanelBrush}" CornerRadius="10"
+                Margin="24,0,24,18" Padding="14">
+            <!-- WrapPanel: в узком оконном режиме кнопки переносятся на
+                 вторую строку вместо обрезки -->
+            <WrapPanel>
+                <!-- Селекторы без слов: только кнопки-текущие-значения;
+                     нажатие разворачивает анимированную панель выбора -->
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <ToggleButton x:Name="DifficultyChip" Style="{StaticResource ChipStyle}"
+                                  Click="Chip_Click" Tag="diff"/>
+                    <ToggleButton x:Name="InstrumentChip" Style="{StaticResource ChipStyle}"
+                                  Click="Chip_Click" Tag="inst"/>
+                    <ToggleButton x:Name="SpeedChip" Style="{StaticResource ChipStyle}"
+                                  Click="Chip_Click" Tag="speed"/>
+                </StackPanel>
+
+                <Button Content="ЗАГРУЗИТЬ MP3…" Click="Import_Click" FontSize="14"/>
+                <Button Content="УДАЛИТЬ" Click="Delete_Click" FontSize="14"
+                        x:Name="DeleteButton"/>
+                <Button Content="ИГРАТЬ" Click="Start_Click" FontSize="14"
+                        x:Name="PlayButton"/>
+                <Button Content="НАЗАД" Click="Back_Click" FontSize="14"/>
+            </WrapPanel>
+        </Border>
+
+        <!-- Всплывающая панель выбора (сложность/инструмент/скорость) -->
+        <Border x:Name="OptionsPanel" Grid.Row="1" Visibility="Collapsed"
+                VerticalAlignment="Bottom" HorizontalAlignment="Center"
+                Margin="0,0,0,96" Padding="12" Opacity="0"
+                Background="{StaticResource PanelBrush}" CornerRadius="14"
+                BorderBrush="{StaticResource AccentBrush}" BorderThickness="2">
+            <Border.Effect>
+                <DropShadowEffect Color="#FF00E5FF" BlurRadius="18"
+                                  ShadowDepth="0" Opacity="0.5"/>
+            </Border.Effect>
+            <Border.RenderTransform>
+                <ScaleTransform x:Name="OptionsScale" ScaleX="1" ScaleY="0.2"/>
+            </Border.RenderTransform>
+            <StackPanel x:Name="OptionsHost" Orientation="Horizontal"/>
+        </Border>
+
+        <!-- Полноэкранная загрузка: анализ/переанализ битмапа -->
+        <Border x:Name="ProgressOverlay" Visibility="Collapsed"
+                Background="{StaticResource BgDeepBrush}" Grid.RowSpan="3">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="420">
+                <TextBlock Text="HIT EM" FontFamily="Arial Black" FontSize="54" FontWeight="Bold"
+                           Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Center"/>
+                <TextBlock Text="подготовка композиций…" FontSize="16"
+                           Foreground="{StaticResource TextDimBrush}"
+                           HorizontalAlignment="Center" Margin="0,6,0,14"/>
+                <ProgressBar x:Name="ImportProgress" Height="18"
+                             Minimum="0" Maximum="100"
+                             Foreground="{StaticResource AccentBrush}"
+                             Background="{StaticResource PanelBrush}"/>
+                <TextBlock x:Name="ProgressText" Text="0%" FontSize="14"
+                           Foreground="{StaticResource TextBrush}"
+                           HorizontalAlignment="Center" Margin="0,8,0,0"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

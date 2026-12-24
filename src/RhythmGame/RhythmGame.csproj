@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>RhythmGame</AssemblyName>
+    <RootNamespace>RhythmGame</RootNamespace>
+    <Version>1.0.0</Version>
+    <Description>Игра жанра «Ритм» — курсовая работа (повышенная сложность)</Description>
+    <!-- Иконка приложения (обложка whirlw1nd): exe, панель задач, alt-tab -->
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- NAudio (лицензия Ms-PL, свободная): воспроизведение и декодирование MP3/WAV -->
+    <PackageReference Include="NAudio" Version="2.2.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Встроенные демо-композиции (мелодия + битмап) копируются рядом с exe -->
+    <Content Include="Songs\**\*.wav;Songs\**\*.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <!-- Зацикленный фон главного меню (нарезан из клипа), музыка меню,
+         иконка окна -->
+    <Content Include="Assets\*.mp4;Assets\*.mp3;Assets\*.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+</Project>

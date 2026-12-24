@@ -1,0 +1,86 @@
+<UserControl x:Class="RhythmGame.Views.GamePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Focusable="True">
+    <Grid Background="{StaticResource BgBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- HUD: название, очки, точность, здоровье, FPS -->
+        <Border Grid.Row="0" Background="{StaticResource PanelBrush}" Padding="16,10">
+            <Grid>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock x:Name="SongTitleText" FontSize="18" FontWeight="Bold"
+                               Foreground="{StaticResource TextBrush}" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="FpsText" Text="" FontSize="13" VerticalAlignment="Center"
+                               Foreground="{StaticResource TextDimBrush}" Margin="14,0,0,0"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <TextBlock Text="Очки: " FontSize="17" Foreground="{StaticResource TextBrush}"
+                               VerticalAlignment="Center"/>
+                    <TextBlock x:Name="ScoreText" Text="0" FontSize="17" FontWeight="Bold"
+                               Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center" Width="90"/>
+                    <TextBlock Text="Точность: " FontSize="17" Foreground="{StaticResource TextBrush}"
+                               VerticalAlignment="Center"/>
+                    <TextBlock x:Name="AccuracyText" Text="100,0%" FontSize="17" FontWeight="Bold"
+                               Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center" Width="80"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Игровое поле -->
+        <Grid Grid.Row="1">
+            <Canvas x:Name="GameCanvas" ClipToBounds="True"/>
+
+            <!-- Длительность трека: прошедшее / общее время по центру сверху -->
+            <TextBlock x:Name="TrackTimeText" Text="0:00 / 0:00" FontSize="20"
+                       FontWeight="Bold" FontFamily="Arial"
+                       Foreground="{StaticResource TextBrush}" Opacity="0.9"
+                       HorizontalAlignment="Center" VerticalAlignment="Top"
+                       Margin="0,16,0,0" IsHitTestVisible="False"/>
+
+            <!-- Комбо и последняя оценка — в самом низу, на серой сцене под клавишами -->
+            <StackPanel x:Name="JudgmentPanel" VerticalAlignment="Bottom" HorizontalAlignment="Center"
+                        Margin="0,0,0,14" IsHitTestVisible="False">
+                <TextBlock x:Name="JudgmentText" Text="" FontFamily="Arial Black" FontSize="34"
+                           FontWeight="Bold" HorizontalAlignment="Center" Foreground="White"
+                           Opacity="0" RenderTransformOrigin="0.5,0.5">
+                    <TextBlock.RenderTransform>
+                        <ScaleTransform x:Name="JudgmentScale" ScaleX="1" ScaleY="1"/>
+                    </TextBlock.RenderTransform>
+                </TextBlock>
+                <TextBlock x:Name="ComboText" Text="" FontFamily="Arial Black" FontSize="44"
+                           FontWeight="Bold" HorizontalAlignment="Center"
+                           Foreground="{StaticResource AccentAltBrush}" Opacity="0"
+                           RenderTransformOrigin="0.5,0.5">
+                    <TextBlock.RenderTransform>
+                        <ScaleTransform x:Name="ComboScale" ScaleX="1" ScaleY="1"/>
+                    </TextBlock.RenderTransform>
+                </TextBlock>
+            </StackPanel>
+        </Grid>
+
+        <!-- Оверлей паузы -->
+        <Border x:Name="PauseOverlay" Visibility="Collapsed" Background="#CC0A0A1A" Grid.RowSpan="2">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="320">
+                <TextBlock Text="ПАУЗА" FontFamily="Arial Black" FontSize="42" FontWeight="Bold"
+                           Foreground="White" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+                <Button Content="ПРОДОЛЖИТЬ" Click="Resume_Click"/>
+                <Button Content="ЗАНОВО" Click="Restart_Click"/>
+                <Button Content="В МЕНЮ" Click="Quit_Click"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Обратный отсчёт перед стартом -->
+        <TextBlock x:Name="CountdownText" Text="" FontFamily="Arial Black" FontSize="90"
+                   FontWeight="Bold" Foreground="{StaticResource AccentBrush}"
+                   HorizontalAlignment="Center" VerticalAlignment="Center"
+                   Grid.RowSpan="2" Visibility="Collapsed" RenderTransformOrigin="0.5,0.5">
+            <TextBlock.RenderTransform>
+                <ScaleTransform x:Name="CountdownScale" ScaleX="1" ScaleY="1"/>
+            </TextBlock.RenderTransform>
+        </TextBlock>
+    </Grid>
+</UserControl>

@@ -1,0 +1,10 @@
+<Window x:Class="RhythmGame.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Hit em" Icon="Assets/app.ico" Width="960" Height="720"
+        MinWidth="900" MinHeight="680"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BgBrush}">
+    <!-- Текущая страница приложения -->
+    <ContentControl x:Name="PageHost"/>
+</Window>

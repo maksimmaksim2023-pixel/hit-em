@@ -1,0 +1,49 @@
+<UserControl x:Class="RhythmGame.Views.SplashPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid x:Name="Root" Background="{StaticResource BgDeepBrush}">
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+            <TextBlock x:Name="TitleText" Text="HIT EM" FontFamily="Arial Black" FontSize="84"
+                       FontWeight="Bold" Foreground="{StaticResource AccentBrush}"
+                       HorizontalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+                <TextBlock.Effect>
+                    <DropShadowEffect Color="#FF003A4D" ShadowDepth="6" Direction="315"
+                                      BlurRadius="4" Opacity="0.95"/>
+                </TextBlock.Effect>
+                <TextBlock.RenderTransform>
+                    <ScaleTransform x:Name="TitleScale" ScaleX="1" ScaleY="1"/>
+                </TextBlock.RenderTransform>
+            </TextBlock>
+
+            <!-- Полоса загрузки: тёмная колба + неоновое светящееся заполнение,
+                 растёт слева направо с плавным замедлением -->
+            <Border Width="360" Height="14" CornerRadius="7" BorderThickness="1.5"
+                    Background="#FF0A1530" BorderBrush="#FF1E3A6E" Margin="0,36,0,0">
+                <Border.Effect>
+                    <DropShadowEffect Color="#FF00E5FF" BlurRadius="14"
+                                      ShadowDepth="0" Opacity="0.55"/>
+                </Border.Effect>
+                <Grid Margin="2">
+                    <Border x:Name="LoadFill" CornerRadius="5"
+                            HorizontalAlignment="Left" Width="352"
+                            RenderTransformOrigin="0,0.5">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <GradientStop Color="#FF7CEEFF" Offset="0"/>
+                                <GradientStop Color="#FF00E5FF" Offset="0.5"/>
+                                <GradientStop Color="#FF0090B8" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Border.RenderTransform>
+                            <ScaleTransform x:Name="LoadFillScale" ScaleX="0" ScaleY="1"/>
+                        </Border.RenderTransform>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <TextBlock x:Name="HintText" Text="загрузка…" FontSize="13"
+                       Foreground="{StaticResource TextDimBrush}"
+                       HorizontalAlignment="Center" Margin="0,14,0,0"/>
+        </StackPanel>
+    </Grid>
+</UserControl>
